@@ -146,7 +146,7 @@ public class GlobalExceptionHandler {
         if (message.contains("AccountState")) {
             ApiError error = new ApiError(
                     HttpStatus.BAD_REQUEST.value(),
-                    "Invalid value for accountState. Allowed: ACTIVA, BLOQUEADA, CANCELADA",
+                    "Invalid value for accountState. Allowed: ACTIVA, INACTIVA, CANCELADA",
                     ZonedDateTime.now()
             );
             return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
