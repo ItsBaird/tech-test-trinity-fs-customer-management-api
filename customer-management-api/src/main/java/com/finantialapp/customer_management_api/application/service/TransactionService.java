@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.util.List;
 
 @Service
@@ -104,7 +104,7 @@ public class TransactionService implements TransactionServicePort {
             }
         }
 
-        transaction.setTransactionDate(LocalDateTime.now());
+        transaction.setTransactionDate(ZonedDateTime.now());
         return persistencePort.save(transaction);
     }
 

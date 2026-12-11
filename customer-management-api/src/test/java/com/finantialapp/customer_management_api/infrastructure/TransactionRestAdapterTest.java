@@ -14,7 +14,7 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -112,7 +112,7 @@ public class TransactionRestAdapterTest {
                 .amount(new BigDecimal("500"))
                 .sourceAccountNumber(null)
                 .destinationAccountNumber("4600000001")
-                .transactionDate(LocalDateTime.now())
+                .transactionDate(ZonedDateTime.now())
                 .build();
     }
 }

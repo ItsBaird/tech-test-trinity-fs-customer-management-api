@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 
 @Entity
 @Getter
@@ -26,5 +26,5 @@ public class TransactionEntity {
     private BigDecimal amount;
     private Long sourceAccountId;
     private Long destinationAccountId;
-    private LocalDateTime transactionDate;
+    private ZonedDateTime transactionDate;
 }

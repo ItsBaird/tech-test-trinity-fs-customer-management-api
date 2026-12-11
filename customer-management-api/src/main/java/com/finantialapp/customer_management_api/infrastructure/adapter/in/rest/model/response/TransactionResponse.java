@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 
 @Getter
 @Builder
@@ -19,5 +19,5 @@ public class TransactionResponse {
     private BigDecimal amount;
     private String sourceAccountNumber;
     private String destinationAccountNumber;
-    private LocalDateTime transactionDate;
+    private ZonedDateTime transactionDate;
 }

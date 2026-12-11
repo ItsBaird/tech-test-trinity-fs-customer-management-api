@@ -3,7 +3,7 @@ package com.finantialapp.customer_management_api.domain.model;
 import com.finantialapp.customer_management_api.domain.enums.TransactionType;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 
 public class Transaction {
 
@@ -12,11 +12,11 @@ public class Transaction {
     private BigDecimal amount;
     private Long sourceAccountId;
     private Long destinationAccountId;
-    private LocalDateTime transactionDate;
+    private ZonedDateTime transactionDate;
 
     // Constructor
     public Transaction(Long id, TransactionType transactionType, BigDecimal amount,
-                       Long sourceAccountId, Long destinationAccountId, LocalDateTime transactionDate) {
+                       Long sourceAccountId, Long destinationAccountId, ZonedDateTime transactionDate) {
         this.id = id;
         this.transactionType = transactionType;
         this.amount = amount;
@@ -46,7 +46,7 @@ public class Transaction {
         return destinationAccountId;
     }
 
-    public LocalDateTime getTransactionDate() {
+    public ZonedDateTime getTransactionDate() {
         return transactionDate;
     }
 
@@ -72,7 +72,7 @@ public class Transaction {
         this.destinationAccountId = destinationAccountId;
     }
 
-    public void setTransactionDate(LocalDateTime transactionDate) {
+    public void setTransactionDate(ZonedDateTime transactionDate) {
         this.transactionDate = transactionDate;
     }
 
