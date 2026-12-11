@@ -13,7 +13,7 @@ import com.finantialapp.customer_management_api.domain.model.Account;
 
 import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.mapper.AccountRestMapper;
 import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.model.request.AccountPatchRequest;
-import com.finantialapp.customer_management_api.infrastructure.adapter.out.persistence.repository.CustomerRepository;
+import com.finantialapp.customer_management_api.application.port.out.CustomerPersistencePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -29,7 +29,7 @@ import java.util.Random;
 public class AccountService implements AccountServicePort {
 
     private final AccountPersistencePort persistencePort;
-    private final CustomerRepository customerRepository;
+    private final CustomerPersistencePort customerPersistencePort;
     private final AccountRestMapper restMapper;
 
 
@@ -57,7 +57,7 @@ public class AccountService implements AccountServicePort {
         }
 
         //validar que el customer exista
-        customerRepository.findById(account.getCustomerId())
+        customerPersistencePort.findById(account.getCustomerId())
                 .orElseThrow(CustomerNotFoundException::new);
 
         //validar regla del GMF — Solo 1 cuenta exenta por cliente

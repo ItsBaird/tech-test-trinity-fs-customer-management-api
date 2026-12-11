@@ -13,8 +13,8 @@ import com.finantialapp.customer_management_api.domain.exception.customer.Custom
 import com.finantialapp.customer_management_api.domain.model.Account;
 import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.mapper.AccountRestMapper;
 import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.model.request.AccountPatchRequest;
-import com.finantialapp.customer_management_api.infrastructure.adapter.out.persistence.entity.CustomerEntity;
-import com.finantialapp.customer_management_api.infrastructure.adapter.out.persistence.repository.CustomerRepository;
+import com.finantialapp.customer_management_api.domain.model.Customer;
+import com.finantialapp.customer_management_api.application.port.out.CustomerPersistencePort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -40,7 +40,7 @@ public class AccountServiceTest {
     private AccountPersistencePort persistencePort;
 
     @Mock
-    private CustomerRepository customerRepository;
+    private CustomerPersistencePort customerPersistencePort;
 
     @Mock
     private AccountRestMapper restMapper;
@@ -101,7 +101,7 @@ public class AccountServiceTest {
     void testSaveAccount_Success() {
         Account acc = buildAccount();
 
-        when(customerRepository.findById(10L)).thenReturn(Optional.of(new CustomerEntity()));
+        when(customerPersistencePort.findById(10L)).thenReturn(Optional.of(new Customer()));
         when(persistencePort.findByCustomerId(10L)).thenReturn(List.of());
         when(persistencePort.existsByAccountNumber(anyLong())).thenReturn(false);
         when(persistencePort.save(any())).thenAnswer(inv -> inv.getArgument(0));
@@ -127,7 +127,7 @@ public class AccountServiceTest {
     void testSaveAccount_CustomerNotFound() {
         Account acc = buildAccount();
 
-        when(customerRepository.findById(10L)).thenReturn(Optional.empty());
+        when(customerPersistencePort.findById(10L)).thenReturn(Optional.empty());
 
         assertThrows(CustomerNotFoundException.class, () -> service.saveAccount(acc));
     }
@@ -138,7 +138,7 @@ public class AccountServiceTest {
         Account acc = buildAccount();
         acc.setGmfExempt(true);
 
-        when(customerRepository.findById(10L)).thenReturn(Optional.of(new CustomerEntity()));
+        when(customerPersistencePort.findById(10L)).thenReturn(Optional.of(new Customer()));
 
         Account other = buildAccount();
         other.setId(99L);
