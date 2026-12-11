@@ -13,4 +13,6 @@ public interface TransactionPersistencePort {
 
     Transaction save(Transaction transaction);
 
+    List<Transaction> findByAccountId(Long accountId);
+
 }

@@ -265,4 +265,29 @@ public class TransactionServiceTest {
 
         verifyNoInteractions(accountPersistencePort, transactionPersistencePort);
     }
+
+
+    @Test
+    @DisplayName("findTransactionsByAccountId - Should return account movements")
+    void findTransactionsByAccountId_success() {
+        when(accountPersistencePort.findById(1L)).thenReturn(Optional.of(source));
+        when(transactionPersistencePort.findByAccountId(1L)).thenReturn(List.of(transaction));
+
+        List<Transaction> result = transactionService.findTransactionsByAccountId(1L);
+
+        assertEquals(1, result.size());
+        assertEquals(10L, result.get(0).getId());
+    }
+
+
+    @Test
+    @DisplayName("findTransactionsByAccountId - Should throw AccountNotFoundException when account does not exist")
+    void findTransactionsByAccountId_accountNotFound() {
+        when(accountPersistencePort.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(AccountNotFoundException.class,
+                () -> transactionService.findTransactionsByAccountId(99L));
+
+        verifyNoInteractions(transactionPersistencePort);
+    }
 }

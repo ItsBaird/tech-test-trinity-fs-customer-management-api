@@ -13,4 +13,6 @@ public interface TransactionServicePort {
 
     Transaction saveTransaction(Transaction transaction);
 
+    List<Transaction> findTransactionsByAccountId(Long accountId);
+
 }

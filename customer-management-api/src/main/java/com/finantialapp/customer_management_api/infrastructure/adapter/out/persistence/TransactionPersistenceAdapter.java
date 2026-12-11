@@ -35,4 +35,12 @@ public class TransactionPersistenceAdapter implements TransactionPersistencePort
         TransactionEntity saved = transactionRepository.save(entity);
         return mapper.toTransaction(saved);
     }
+
+    @Override
+    public List<Transaction> findByAccountId(Long accountId) {
+        return mapper.toTransactionList(
+                transactionRepository
+                        .findBySourceAccountIdOrDestinationAccountIdOrderByTransactionDateDesc(accountId, accountId)
+        );
+    }
 }

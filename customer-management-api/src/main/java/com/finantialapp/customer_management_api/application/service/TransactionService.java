@@ -37,6 +37,16 @@ public class TransactionService implements TransactionServicePort {
     }
 
     @Override
+    public List<Transaction> findTransactionsByAccountId(Long accountId) {
+
+        // La cuenta debe existir para consultar su estado de cuenta
+        accountPersistencePort.findById(accountId)
+                .orElseThrow(AccountNotFoundException::new);
+
+        return persistencePort.findByAccountId(accountId);
+    }
+
+    @Override
     @Transactional
     public Transaction saveTransaction(Transaction transaction) {
 

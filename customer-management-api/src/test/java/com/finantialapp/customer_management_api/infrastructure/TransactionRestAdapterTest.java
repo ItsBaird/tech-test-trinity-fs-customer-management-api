@@ -88,6 +88,21 @@ public class TransactionRestAdapterTest {
         assertNull(result.getSourceAccountNumber());
     }
 
+    @Test
+    @DisplayName("getByAccount - Should return enriched movements of an account")
+    void testFindByAccount() {
+        TransactionResponse resp = buildResponse();
+
+        Mockito.when(transactionQueryService.findEnrichedByAccountId(10L))
+                .thenReturn(List.of(resp));
+
+        List<TransactionResponse> result = transactionRestAdapter.findByAccount(10L);
+
+        assertEquals(1, result.size());
+        assertEquals(1L, result.get(0).getId());
+        assertEquals("4600000001", result.get(0).getDestinationAccountNumber());
+    }
+
     // ─── Helpers ─────────────────────────────────────────────
 
     private TransactionResponse buildResponse() {

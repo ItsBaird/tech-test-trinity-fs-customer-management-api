@@ -30,6 +30,13 @@ public class TransactionQueryService {
         return enrich(transactionServicePort.findTransactionById(id));
     }
 
+    public List<TransactionResponse> findEnrichedByAccountId(Long accountId) {
+        return transactionServicePort.findTransactionsByAccountId(accountId)
+                .stream()
+                .map(this::enrich)
+                .toList();
+    }
+
     public TransactionResponse saveAndEnrich(TransactionCreateRequest request) {
         Transaction tx = transactionServicePort.saveTransaction(
                 restMapper.toTransaction(request));

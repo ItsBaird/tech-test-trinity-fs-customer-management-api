@@ -26,6 +26,11 @@ public class TransactionRestAdapter {
         return transactionQueryService.findEnrichedById(id);
     }
 
+    @GetMapping("/api/getByAccount/{accountId}")
+    public List<TransactionResponse> findByAccount(@PathVariable Long accountId) {
+        return transactionQueryService.findEnrichedByAccountId(accountId);
+    }
+
     @PostMapping("/api/create")
     public TransactionResponse createTransaction(
             @Valid @RequestBody TransactionCreateRequest request) {
