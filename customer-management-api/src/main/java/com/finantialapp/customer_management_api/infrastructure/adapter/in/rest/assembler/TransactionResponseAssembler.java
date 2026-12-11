@@ -1,4 +1,4 @@
-package com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.service;
+package com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.assembler;
 
 import com.finantialapp.customer_management_api.application.port.in.AccountServicePort;
 import com.finantialapp.customer_management_api.application.port.in.TransactionServicePort;
@@ -13,7 +13,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class TransactionQueryService {
+public class TransactionResponseAssembler {
 
     private final TransactionServicePort transactionServicePort;
     private final AccountServicePort accountServicePort;

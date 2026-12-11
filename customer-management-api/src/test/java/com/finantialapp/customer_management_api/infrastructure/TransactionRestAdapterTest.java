@@ -4,7 +4,7 @@ import com.finantialapp.customer_management_api.domain.enums.TransactionType;
 import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.controller.TransactionRestAdapter;
 import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.model.request.TransactionCreateRequest;
 import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.model.response.TransactionResponse;
-import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.service.TransactionQueryService;
+import com.finantialapp.customer_management_api.infrastructure.adapter.in.rest.assembler.TransactionResponseAssembler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 public class TransactionRestAdapterTest {
 
     @Mock
-    private TransactionQueryService transactionQueryService;
+    private TransactionResponseAssembler transactionResponseAssembler;
 
     @InjectMocks
     private TransactionRestAdapter transactionRestAdapter;
@@ -36,7 +36,7 @@ public class TransactionRestAdapterTest {
     void testFindAllTransactions() {
         TransactionResponse resp = buildResponse();
 
-        Mockito.when(transactionQueryService.findAllEnriched())
+        Mockito.when(transactionResponseAssembler.findAllEnriched())
                 .thenReturn(List.of(resp));
 
         List<TransactionResponse> result = transactionRestAdapter.findAllTransactions();
@@ -53,7 +53,7 @@ public class TransactionRestAdapterTest {
     void testFindById() {
         TransactionResponse resp = buildResponse();
 
-        Mockito.when(transactionQueryService.findEnrichedById(1L))
+        Mockito.when(transactionResponseAssembler.findEnrichedById(1L))
                 .thenReturn(resp);
 
         TransactionResponse result = transactionRestAdapter.findById(1L);
@@ -76,7 +76,7 @@ public class TransactionRestAdapterTest {
 
         TransactionResponse resp = buildResponse();
 
-        Mockito.when(transactionQueryService.saveAndEnrich(req))
+        Mockito.when(transactionResponseAssembler.saveAndEnrich(req))
                 .thenReturn(resp);
 
         TransactionResponse result = transactionRestAdapter.createTransaction(req);
@@ -93,7 +93,7 @@ public class TransactionRestAdapterTest {
     void testFindByAccount() {
         TransactionResponse resp = buildResponse();
 
-        Mockito.when(transactionQueryService.findEnrichedByAccountId(10L))
+        Mockito.when(transactionResponseAssembler.findEnrichedByAccountId(10L))
                 .thenReturn(List.of(resp));
 
         List<TransactionResponse> result = transactionRestAdapter.findByAccount(10L);
