@@ -8,6 +8,7 @@ import com.finantialapp.customer_management_api.domain.enums.TransactionType;
 import com.finantialapp.customer_management_api.domain.exception.account.AccountNotFoundException;
 import com.finantialapp.customer_management_api.domain.exception.account.InsufficientBalanceException;
 import com.finantialapp.customer_management_api.domain.exception.account.InvalidAccountStateException;
+import com.finantialapp.customer_management_api.domain.exception.transaction.InvalidTransactionRequestException;
 import com.finantialapp.customer_management_api.domain.exception.transaction.TransactionNotFoundException;
 import com.finantialapp.customer_management_api.domain.model.Account;
 import com.finantialapp.customer_management_api.domain.model.Transaction;
@@ -239,5 +240,29 @@ public class TransactionServiceTest {
 
         assertThrows(InvalidAccountStateException.class,
                 () -> transactionService.saveTransaction(transaction));
+    }
+
+
+    @Test
+    @DisplayName("saveTransaction - Should throw InvalidTransactionRequestException when amount is zero")
+    void saveTransaction_zeroAmount() {
+        transaction.setAmount(BigDecimal.ZERO);
+
+        assertThrows(InvalidTransactionRequestException.class,
+                () -> transactionService.saveTransaction(transaction));
+
+        verifyNoInteractions(accountPersistencePort, transactionPersistencePort);
+    }
+
+
+    @Test
+    @DisplayName("saveTransaction - Should throw InvalidTransactionRequestException when amount is negative")
+    void saveTransaction_negativeAmount() {
+        transaction.setAmount(new BigDecimal("-500000"));
+
+        assertThrows(InvalidTransactionRequestException.class,
+                () -> transactionService.saveTransaction(transaction));
+
+        verifyNoInteractions(accountPersistencePort, transactionPersistencePort);
     }
 }

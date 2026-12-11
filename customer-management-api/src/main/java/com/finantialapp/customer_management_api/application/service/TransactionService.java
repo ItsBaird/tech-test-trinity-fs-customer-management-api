@@ -7,6 +7,7 @@ import com.finantialapp.customer_management_api.domain.enums.AccountState;
 import com.finantialapp.customer_management_api.domain.exception.account.AccountNotFoundException;
 import com.finantialapp.customer_management_api.domain.exception.account.InsufficientBalanceException;
 import com.finantialapp.customer_management_api.domain.exception.account.InvalidAccountStateException;
+import com.finantialapp.customer_management_api.domain.exception.transaction.InvalidTransactionRequestException;
 import com.finantialapp.customer_management_api.domain.exception.transaction.TransactionNotFoundException;
 import com.finantialapp.customer_management_api.domain.model.Account;
 import com.finantialapp.customer_management_api.domain.model.Transaction;
@@ -38,6 +39,9 @@ public class TransactionService implements TransactionServicePort {
     @Override
     @Transactional
     public Transaction saveTransaction(Transaction transaction) {
+
+        // El monto debe ser positivo antes de tocar cualquier cuenta
+        validateAmount(transaction.getAmount());
 
         switch (transaction.getTransactionType()) {
 
@@ -92,6 +96,12 @@ public class TransactionService implements TransactionServicePort {
 
         transaction.setTransactionDate(LocalDateTime.now());
         return persistencePort.save(transaction);
+    }
+
+    private void validateAmount(BigDecimal amount) {
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new InvalidTransactionRequestException("Amount must be greater than 0");
+        }
     }
 
     private void validateAccountIsActive(Account acc) {
